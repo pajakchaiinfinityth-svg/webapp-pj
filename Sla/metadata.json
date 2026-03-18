@@ -1,0 +1,9 @@
+{
+  "name": "Copy of SLAQ - AI Orchestration",
+  "description": "Human-First AI Call Center Orchestration System. Real-time intelligence, case management, and multi-modal AI support.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone",
+    "geolocation"
+  ]
+}

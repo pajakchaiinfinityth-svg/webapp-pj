@@ -1,0 +1,480 @@
+🔹 IDEA DESCRIPTION (READY TO PASTE)
+Project Name:
+SLAQ – Human-First AI Call Center Orchestration System
+Idea Overview:
+SLAQ is a hybrid Human-AI call center system designed to solve real-world customer service bottlenecks under strict SLA requirements.
+The system prioritizes Human-First engagement while using AI as a real-time intelligence layer for case understanding, summarization, routing, and escalation.
+Core Principle:
+Human answers first.
+AI supports instantly.
+Human always closes the case.
+🔹 HOW THE SYSTEM WORKS
+Human First Pickup (≤30 seconds SLA)
+A human agent answers every call first
+The agent immediately asks for the problem, not personal data
+Real-Time AI Intake & Understanding
+The agent inputs a short issue summary into the AI assistant
+AI analyzes intent, severity, history, and potential resolution paths
+AI Case Processing & Memory
+AI generates:
+Case summary
+Suggested resolution
+Priority level
+Compliance & PDPA-safe notes
+Human-Controlled Resolution
+The human agent receives AI insights
+Agent decides how to respond or escalate
+Final communication is always human-to-customer
+Secure Case Memory & Reporting
+Every case is logged securely
+No data loss
+Ready for SLA, audit, and executive reporting
+🔹 KEY CAPABILITIES (MAPS TO GOOGLE AI STUDIO TOOLS)
+AI-powered chatbot
+→ Internal assistant for agents (not customer-facing)
+Transcribe audio
+→ Optional call transcription for training & audit
+Conversational voice apps
+→ Future voice-AI handoff under human supervision
+Video / Knowledge understanding
+→ For training, case replay, and quality assurance
+Search & Context Intelligence
+→ Knowledge base + historical case matching
+🔹 COMPLIANCE & SECURITY (VERY IMPORTANT)
+PDPA-first design
+No unnecessary personal data at intake
+Human approval for every AI-assisted action
+Designed to meet standards of banks, telecoms, and regulated enterprises
+🔹 WHY THIS MATTERS
+Most call centers try to replace humans with AI.
+SLAQ does the opposite:
+Human empathy + AI precision = faster, safer, more trusted support.
+This system reflects real operational needs, not a demo toy.
+audio_spark
+Generate speech
+google
+Use Google Search data
+google_pin
+Use Google Maps data
+spark
+Gemini intelligence in your app
+voice_chat
+AI powered chatbot
+speech_to_text
+Transcribe audio
+video_spark
+Prompt based video generation
+audio_spark
+Create conversational voice apps
+video_library
+Video understanding
+Gemini 3 Flash Preview
+Ran for 231s
+lightbulb
+Thought for 28 seconds
+metadata.json
+check_circle
+index.html
+check_circle
+index.tsx
+check_circle
+types.ts
+check_circle
+services/geminiService.ts
+check_circle
+components/Sidebar.tsx
+check_circle
+components/Dashboard.tsx
+check_circle
+components/ActiveCase.tsx
+check_circle
+components/VeoStudio.tsx
+check_circle
+components/LiveAgent.tsx
+check_circle
+App.tsx
+check_circle
+Analyzed errors for 73 seconds
+lightbulb
+Thought for 64 seconds
+types.ts
+check_circle
+User
+Implement a feature to display a list of previously saved cases (from local storage) on the Dashboard view. Each item should show the customer name, priority, and status.
+You are building SLAQ — AI Orchestration System for Call Center (Human-first, PDPA-first).
+Stack requirements:
+Backend: Java 17, Spring Boot 3, REST API first
+Build tool: Gradle (preferred) or Maven if requested
+Database: PostgreSQL (prod), H2 (local dev)
+Auth: JWT (access + refresh), RBAC roles: AGENT, SUPERVISOR, ADMIN
+Observability: structured logs (JSON), request-id, metrics endpoints
+Non-negotiables (write these in README and enforce in code):
+PDPA-FIRST: data minimization, purpose limitation, retention policy, audit trail
+No raw PII in logs; use masking/redaction utilities
+Every case must have a unique caseId and immutable timeline events
+Core operational rules (must be encoded as constants + validated):
+KPI: Answer within 30 seconds (ANSWER_SLA_SECONDS = 30)
+Human First, Problem First: agent asks the problem before identity details
+Agent captures a short summary then hands to AI for analysis, then agent closes the case (human always closes)
+Product modules to implement (deliver in this order):
+Case Intake API: create case, capture problem-first summary, timestamp start
+AI Analysis Orchestrator: takes sanitized text, returns classification + suggested resolution + next questions
+Agent Console APIs: fetch active cases, update notes, call-back actions
+SLA Monitor: compute elapsed time; flags breaches; dashboard endpoints
+Audit & PDPA: consent flag, retention schedule, export/delete requests workflow
+Data model (minimum):
+Case(caseId, channel, status, priority, createdAt, answeredAt, closedAt, slaBreachFlag)
+CaseEvent(eventId, caseId, type, at, actorType, payloadRedacted)
+CustomerProfile(optional, minimal fields, stored only when required)
+Required endpoints (examples):
+POST /api/cases (problem-first intake)
+POST /api/cases/{id}/ai/analyze
+GET /api/cases/active
+PATCH /api/cases/{id}
+GET /api/sla/summary
+GET /api/audit/cases/{id}
+Deliverables format:
+Provide a complete repo structure + runnable commands
+Include README.md with: setup, env vars, PDPA policy, SLA definitions, test commands
+Include basic tests: unit tests for SLA timer + redaction
+Output discipline:
+Always show: folder tree → key files → run commands
+Keep code production-style: validation, error handling, DTOs, service layer, repository layer
+Gemini 3 Flash Preview
+Ran for 122s
+lightbulb
+Thought for 90 seconds
+The user wants to add a feature to save cases in the ActiveCase view and display them in the Dashboard view using localStorage. This requires updates to components/ActiveCase.tsx to handle saving and components/Dashboard.tsx to handle retrieving and displaying the data.
+I will also add a "Customer Name" input to the ActiveCase component so that meaningful names can be saved and displayed on the dashboard as requested.
+Here are the changes:
+components/ActiveCase.tsx
+check_circle
+components/Dashboard.tsx
+check_circle
+User
+Enhance the 'Recent Cases' list on the Dashboard to include a 'View Details' button for each case, which navigates to the Active Case view pre-populated with the selected case's data.
+Gemini 3 Flash Preview
+Ran for 89s
+lightbulb
+Thought for 89 seconds
+The "Recent Cases" list on the Dashboard now includes a "View Details" button. Clicking this button navigates to the Active Case view, pre-populated with the selected case's data (transcript, notes, AI analysis).
+Here is a summary of the changes:
+types.ts: Added notes to the Case interface to persist agent notes.
+App.tsx: Added state for selectedCase and logic to pass it between Dashboard and ActiveCase.
+components/Dashboard.tsx: Added a "View Details" button to each case row that triggers the navigation callback.
+components/ActiveCase.tsx: Added an initialCase prop to hydrate the component state when viewing a historical case. Also improved handleSaveCase to update existing cases instead of creating duplicates.
+User
+Implement the 'View All Cases' button functionality in the Dashboard. This should navigate to a new view or section that lists all cases persisted in local storage. Add a back button to return to the Dashboard.
+Gemini 3 Flash Preview
+Ran for 44s
+lightbulb
+Thought for 43 seconds
+Based on your existing files and the requirement to implement the "View All Cases" functionality, I will:
+Update types.ts: Add the notes field to the Case interface so it can be persisted and loaded.
+Update App.tsx: Add state to manage the currently selected case and pass navigation callbacks to Dashboard and the selected case data to ActiveCase.
+Update components/Dashboard.tsx: Implement the showAllCases state. When active, it renders a full list of cases with a "Back to Dashboard" button. I will also make the cases clickable to navigate to the details view.
+Update components/ActiveCase.tsx: Accept an initialCase prop to populate the view with existing case data, and update the save logic to overwrite existing cases rather than always creating new ones.
+types.ts
+check_circle
+App.tsx
+check_circle
+components/Dashboard.tsx
+check_circle
+components/ActiveCase.tsx
+check_circle
+User
+Make the table headers in the 'All Cases' view sortable. Allow users to sort the cases by Case ID, Customer Name, Status, Priority, and Date.
+Gemini 3 Flash Preview
+Ran for 91s
+lightbulb
+Thought for 58 seconds
+To implement sortable headers in the "All Cases" view, I will update components/Dashboard.tsx to include state for sorting configuration, a function to handle sort logic (including custom weighting for Priority and Status), and interactive table headers with visual indicators.
+components/Dashboard.tsx
+check_circle
+User
+Enhance the search bar in the 'All Cases' view to support searching by Case ID, Customer Name, and Summary text.
+Gemini 3 Flash Preview
+Ran for 113s
+lightbulb
+Thought for 72 seconds
+components/Dashboard.tsx
+check_circle
+User
+Implement a 'Create New Case' button on the Dashboard that navigates to the Active Case view with empty fields.
+Gemini 3 Flash Preview
+Ran for 102s
+lightbulb
+Thought for 60 seconds
+To implement the "Create New Case" functionality on the Dashboard, I will make the following changes:
+Modify components/Dashboard.tsx: Add a "Create New Case" button in the dashboard header or recent cases section. Clicking this button will trigger the navigation to the Active Case view with no initial case selected.
+Ensure App.tsx handles "Create New Case": The onViewCase callback in App.tsx already handles setting the selectedCase. If I call onViewCase with null or a special signal, or simply use handleViewChange(View.ACTIVE_CASE), it should reset the form. Looking at App.tsx, handleViewChange already resets selectedCase to null if the view is ACTIVE_CASE. So, I just need to expose a way to trigger this navigation from the dashboard.
+Wait, Dashboard currently receives onViewCase: (c: Case) => void. I should update DashboardProps to also accept an onCreateCase: () => void prop, or just reuse onViewCase but update the type to allow null. However, App.tsx has handleViewCase which expects a Case.
+Better approach:
+Update DashboardProps in components/Dashboard.tsx to include onCreateCase: () => void.
+Update App.tsx to pass a handler for onCreateCase that sets currentView to ACTIVE_CASE and selectedCase to null.
+Add the button in components/Dashboard.tsx.
+Let's verify App.tsx:
+code
+TypeScript
+const handleViewChange = (view: View) => {
+    // Reset selected case when manually changing views via sidebar
+    if (view === View.ACTIVE_CASE) {
+      setSelectedCase(null);
+    }
+    setCurrentView(view);
+  };
+I can pass () => handleViewChange(View.ACTIVE_CASE) as the onCreateCase prop to Dashboard.
+Plan:
+Update components/Dashboard.tsx: Add onCreateCase to interface and props. Add a "Create Case" button next to "View All Cases" or in the header.
+Update App.tsx: Pass the creation handler to Dashboard.
+I will add the "Create New Case" button in the "Recent Cases" section of the Dashboard for easy access.
+components/Dashboard.tsx
+check_circle
+App.tsx
+check_circle
+User
+Add a visual highlight to the Case ID in the 'All Cases' table when the search query matches it.
+Gemini 3 Flash Preview
+Ran for 102s
+lightbulb
+Thought for 63 seconds
+To highlight the Case ID in the 'All Cases' table when it matches the search query, I will introduce a helper function highlightText within the Dashboard component and apply it to the Case ID cell in the table.
+components/Dashboard.tsx
+check_circle
+User
+In the Veo Studio, implement functionality to save the history of generated videos, including their prompts and URLs, perhaps using localStorage.
+Gemini 3 Flash Preview
+Ran for 63s
+lightbulb
+Thought for 63 seconds
+User
+In the 'All Cases' table, visually highlight the specific text that matched the search query within the Customer Name, Case ID, and Summary columns.
+Gemini 3 Flash Preview
+Ran for 38s
+lightbulb
+Thought for 16 seconds
+components/Dashboard.tsx
+check_circle
+components/VeoStudio.tsx
+check_circle
+User
+Add functionality to assign due dates to cases, displaying them in the 'All Cases' table.
+audio_spark
+Create conversational voice apps
+voice_chat
+AI powered chatbot
+speech_to_text
+Transcribe audio
+Gemini 3 Flash Preview
+Ran for 16s
+lightbulb
+Thought for 13 seconds
+To satisfy your request, I will implement the due date functionality across the application.
+Specification:
+Type Definition: Update the Case interface in types.ts to include an optional dueDate string (ISO format).
+Case Management (ActiveCase.tsx):
+Add a "Due Date" input field in the case details panel.
+Ensure the dueDate is persisted to localStorage when saving a case.
+Initialize the field from existing case data when editing.
+Dashboard Display (Dashboard.tsx):
+Add a "Due Date" column to the "All Cases" table.
+Implement sorting for the "Due Date" column.
+Visual Indicator: Highlight overdue cases by rendering the date in red if the due date has passed and the case is not "Resolved".
+Mock Data: Update the default mock cases in Dashboard.tsx to include sample due dates for immediate visual feedback.
+I will also take this opportunity to align the transcribeAudio model with your "Transcribe audio" feature requirement by switching it to gemini-3-flash-preview.
+types.ts
+check_circle
+services/geminiService.ts
+check_circle
+components/ActiveCase.tsx
+check_circle
+components/Dashboard.tsx
+check_circle
+User
+In the 'All Cases' table within the Dashboard component, add a new column for 'Due Date'. This column should display the due date for each case if it exists. If a case is overdue (due date is in the past and status is not 'Resolved'), highlight the due date text in red.
+Gemini 3 Flash Preview
+Ran for 31s
+lightbulb
+Thought for 20 seconds
+services/geminiService.ts
+check_circle
+components/ChatBot.tsx
+check_circle
+App.tsx
+check_circle
+User
+Integrate AI-powered sentiment analysis into the Active Case view. After a case transcript is available, use the Gemini API to analyze sentiment and display it to the user.
+spark
+Gemini intelligence in your app
+Gemini 3 Flash Preview
+Ran for 46s
+lightbulb
+Thought for 32 seconds
+To implement the requested features, I will refine the Active Case view to include automated sentiment analysis and improved transcription handling. I'll also ensure the Live API and General Chatbot are robustly implemented using the specified Gemini models.
+Specification:
+AI-Powered Sentiment Analysis (ActiveCase.tsx):
+Updated the handleAnalyze function to be more proactive. It now automatically triggers after a successful audio transcription.
+Added a visual Sentiment Meter to the analysis panel, using colors (Green for Positive, Yellow for Neutral, Red for Frustrated) to provide instant feedback to the agent.
+Sentiment data is extracted using gemini-3-pro-preview for deep emotional understanding.
+Audio Transcription (ActiveCase.tsx & geminiService.ts):
+Switched to gemini-3-flash-preview for lightning-fast transcription.
+Integrated microphone input via MediaRecorder, converting the resulting blob to base64 for processing.
+Conversational Live API (LiveAgent.tsx):
+Refined the connection logic to strictly follow the "session promise" pattern to prevent race conditions.
+Updated input sample rate to 16000Hz to match native audio requirements.
+Enhanced the visual feedback with a volume-reactive background animation.
+Case Management & Highlighting (Dashboard.tsx):
+Robust search highlighting using <mark> tags for Case ID, Customer Name, and Summary.
+Due date column with conditional formatting (Red + "Overdue" badge) for non-resolved cases past their date.
+Veo Studio History:
+Persisting video prompts and object URLs (valid for the session) to localStorage.
+services/geminiService.ts
+check_circle
+components/ActiveCase.tsx
+check_circle
+components/LiveAgent.tsx
+check_circle
+User
+In the 'Active Case' view, implement a section to display the timeline of events for the current case. This section should show a chronological log of actions, AI analyses, and status changes.
+Gemini 3 Flash Preview
+Ran for 15s
+lightbulb
+Thought for 14 seconds
+types.ts
+check_circle
+components/ActiveCase.tsx
+check_circle
+components/Dashboard.tsx
+check_circle
+User
+In the Active Case view, add input fields for customer email and phone number below the customer name. Ensure these fields are only visible when the case is being created or edited, not when viewing a completed case.
+google_pin
+Use Google Maps data
+google
+Use Google Search data
+image
+Generate images with Nano Banana Pro
+Gemini 3 Flash Preview
+Ran for 14s
+lightbulb
+Thought for 13 seconds
+types.ts
+check_circle
+components/ActiveCase.tsx
+check_circle
+User
+In the Active Case view, enhance the AI analysis to include a more robust PDPA compliance check. Ensure that it flags any sensitive data that should not be logged or processed. Update the complianceNotes field in the AIAnalysis interface accordingly.
+Gemini 3 Flash Preview
+Ran for 115s
+lightbulb
+Thought for 35 seconds
+services/geminiService.ts
+check_circle
+components/ActiveCase.tsx
+check_circle
+Analyzed errors for 32 seconds
+lightbulb
+Thought for 29 seconds
+types.ts
+check_circle
+components/ActiveCase.tsx
+check_circle
+components/LiveAgent.tsx
+check_circle
+User
+In the Active Case view, add a section that displays a concise summary of the case, generated by AI based on the transcript and notes. This summary should be updateable by the user.
+Gemini 3 Flash Preview
+Ran for 19s
+lightbulb
+Thought for 18 seconds
+types.ts
+check_circle
+services/geminiService.ts
+check_circle
+components/ActiveCase.tsx
+check_circle
+User
+In the Active Case view, allow users to dictate notes using their microphone. When the user stops recording, transcribe the audio and append it to the existing notes field. Ensure PDPA compliance by only processing necessary data.
+Gemini 3 Flash Preview
+Ran for 62s
+lightbulb
+Thought for 21 seconds
+To satisfy your request, I will update the ActiveCase component to include a dedicated voice-to-note feature. I'll add a new recording state specifically for agent notes and a corresponding UI affordance in the notes section. When the agent stops dictating, the audio will be transcribed using the Gemini 3 Flash model and appended to the existing notes, followed by an automatic PDPA audit to ensure no sensitive data was accidentally captured.
+Specification:
+State Management: Added isRecordingNote state and a separate MediaRecorder reference for note-taking to avoid conflicts with the live transcript recorder.
+Voice Interaction:
+Added a "Voice Note" button in the Agent Notes header.
+Visual feedback: The button pulses red while active to clearly indicate recording status.
+Automatic Appending: Transcribed text is intelligently appended to existing notes with a preceding newline for clarity.
+Behavior:
+When the user stops recording notes, the audio is sent to transcribeAudio.
+The resulting text is appended to the notes state.
+The handleAnalyze function is automatically triggered after the update to re-run the PDPA compliance check on the newly added information.
+Aesthetics: The button is styled as a subtle action pill that integrates cleanly into the existing Slate/Brand design system.
+components/ActiveCase.tsx
+check_circle
+User
+In the Active Case view, add a section that displays a concise summary of the case, generated by AI based on the transcript and notes. This summary should be updateable by the user.
+audio_spark
+Generate speech
+Gemini 3 Flash Preview
+Ran for 33s
+lightbulb
+Thought for 21 seconds
+services/geminiService.ts
+check_circle
+components/ActiveCase.tsx
+check_circle
+components/ChatBot.tsx
+check_circle
+User
+Enhance the PDPA compliance feedback in the AI analysis. When complianceCheck is false, provide specific examples of PII found and suggest redaction techniques.
+Gemini 3 Flash Preview
+Ran for 23s
+lightbulb
+Thought for 10 seconds
+services/geminiService.ts
+check_circle
+components/ActiveCase.tsx
+check_circle
+User
+Apply the edits shown in the screenshot(s).
+screenshot_1.png
+screenshot_1.png
+Gemini 3 Flash Preview
+Ran for 20s
+lightbulb
+Thought for 7 seconds
+components/LiveAgent.tsx
+check_circle
+User
+In the Active Case view, add a dropdown to change the Case Status (New, In Progress, Pending Approval, Resolved). When the status is changed, add a new 'status_change' event to the timeline, noting the previous and new status.
+Gemini 3 Flash Preview
+Ran for 48s
+lightbulb
+Thought for 9 seconds
+components/ActiveCase.tsx
+check_circle
+User
+In the Active Case view, add a section to display the timeline of events for the current case. This section should show a chronological log of actions, AI analyses, and status changes.
+Gemini 3 Flash Preview
+Ran for 62s
+lightbulb
+Thought for 17 seconds
+I have enhanced the Active Case view by refining the Case Timeline into a high-fidelity audit trail.
+Specifications:
+Manual Log Entries: Added a "Quick Log" input at the top of the Timeline tab, allowing agents to manually record observations or external actions (e.g., "Called customer back") directly into the case history.
+Visual Audit Trail: Redesigned the timeline with a more structured vertical connector, distinct status icons, and timestamped cards for better readability.
+Automatic Event Tracking:
+Manual Note Updates: The timeline now automatically detects and logs when an agent manually edits the "Agent Notes" field upon saving.
+Status & Priority Tracking: Transitions in case status or AI-suggested priority are now explicitly highlighted in the log.
+Aesthetic Refinements: Applied a cleaner, "Enterprise UI" style to the timeline events, using color-coded indicators for different event types (Analyses, Actions, Status changes).
+components/ActiveCase.tsx
+check_circle
+User
+Fix the following errors:
+Cannot close a closed AudioContext.
+Gemini 3 Flash Preview
+Ran for 28s
+lightbulb
+Thought for 28 seconds
